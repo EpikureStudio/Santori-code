@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTM Implementation Snippet</title>
+</head>
+<body>
+
+<!-- 
+    ═══════════════════════════════════════════════════════════════════════════
+    COPY THE CODE BELOW AND ADD IT TO YOUR WEBSITE
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+
+<!-- STEP 1: Add this to the <head> section of your website -->
+<!-- ============================================================ -->
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<!-- End Google Tag Manager -->
+
+<!-- NOTE: Replace GTM-XXXXXXX with your actual GTM Container ID -->
+
+
+<!-- STEP 2: Add this immediately after the opening <body> tag -->
+<!-- ============================================================ -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- NOTE: Replace GTM-XXXXXXX with your actual GTM Container ID -->
+
+
+<!-- STEP 3: Add this AFTER Memberstack and BEFORE closing </body> tag -->
+<!-- ================================================================== -->
+
+<!-- GTM Tracking Script -->
+<script src="gtm-tracking.js"></script>
+<!-- End GTM Tracking Script -->
+
+
+<!-- 
+    ═══════════════════════════════════════════════════════════════════════════
+    COMPLETE IMPLEMENTATION ORDER IN YOUR HTML FILE
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+
+<!-- 
+Your HTML structure should look like this:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Website</title>
+    
+    <!-- Your existing head content (CSS, meta tags, etc.) -->
+    
+    <!-- 1. Add GTM Head Code HERE (at the end of <head>) -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+</head>
+<body>
+    <!-- 2. Add GTM Body Code HERE (immediately after <body>) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    
+    <!-- Your website content here -->
+    
+    <!-- Your existing scripts (jQuery, GSAP, Swiper, etc.) -->
+    
+    <!-- Memberstack script (if using Memberstack) -->
+    <script src="https://api.memberstack.io/static/memberstack.js?webflow" 
+            data-memberstack-id="your-memberstack-id"></script>
+    
+    <!-- 3. Add GTM Tracking Script HERE (after Memberstack, before </body>) -->
+    <script src="gtm-tracking.js"></script>
+    
+</body>
+</html>
+-->
+
+<!-- 
+    ═══════════════════════════════════════════════════════════════════════════
+    FOR WEBFLOW USERS
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+
+<!-- 
+If you're using Webflow:
+
+1. STEP 1 (GTM Head Code):
+   - Go to Project Settings → Custom Code → Head Code
+   - Paste the GTM head snippet there
+
+2. STEP 2 (GTM Body Code):
+   - Go to Project Settings → Custom Code → Footer Code (at the top)
+   - Paste the GTM body snippet there
+   - Check the "Add to <head>" option
+
+3. STEP 3 (GTM Tracking Script):
+   - Upload gtm-tracking.js to Webflow hosting OR
+   - Copy the entire contents of gtm-tracking.js
+   - Go to Project Settings → Custom Code → Footer Code (at the bottom)
+   - Wrap it in <script> tags and paste:
+   
+   <script>
+   // Paste entire contents of gtm-tracking.js here
+   </script>
+-->
+
+<!-- 
+    ═══════════════════════════════════════════════════════════════════════════
+    TESTING YOUR IMPLEMENTATION
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+
+<!-- 
+Once you've added the code:
+
+1. Open your website in a browser
+2. Open the browser console (F12)
+3. You should see these messages:
+   - "GTM Tracking Script Loaded"
+   - "User status initialized: logged_in" or "logged_out"
+   - "✅ GTM Tracking initialized successfully!"
+
+4. Test tracking by typing in console:
+   window.viewDataLayer()
+   
+5. Test an event by typing in console:
+   window.testGTMTracking('sign_up_submit', {form_name: 'sign_up'})
+   
+6. View the dataLayer again to see the event:
+   window.viewDataLayer()
+-->
+
+</body>
+</html>
+

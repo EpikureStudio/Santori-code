@@ -1,0 +1,123 @@
+/* Webflow + intl-tel-input styling - integrated with .input--field */
+.iti {
+  display: block !important;
+  width: 100% !important;
+  font-family: Rexton, Arial, sans-serif !important;
+}
+
+.iti, .iti * {
+  font-family: Rexton, Arial, sans-serif !important;
+}
+
+.iti__selected-flag {
+  padding: 0 20px 0 15px;
+  background-color: transparent;
+  column-gap: 0.4rem !important;
+}
+
+.iti__flag-container {
+  font-family: Rexton, Arial, sans-serif !important;
+}
+
+.iti--allow-dropdown .iti__flag-container, .iti--show-selected-dial-code .iti__flag-container {
+    font-size: 0.6rem;
+    font-family: Rexton, Arial, sans-serif !important;
+}
+
+.iti__country-list {
+  border: 1px solid #dddaba;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 300px;
+  font-family: inherit;
+  background-color: white ;
+}
+
+.iti__country {
+  padding: 10px 15px;
+}
+
+.iti__country:hover {
+  background-color: #f3efe4;
+}
+
+.iti__selected-country {
+  background-color: #243f3e;
+  color: white;
+}
+
+/* Match your .input--field styling (incl. Webflow #Phone / #phone / name="Phone") */
+.iti__tel-input.input--field,
+.iti__tel-input.input--field.is--white,
+#phone.iti__tel-input,
+#Phone.iti__tel-input,
+input[name="phone"].iti__tel-input.input--field,
+input[name="Phone"].iti__tel-input.input--field {
+  background-color: #0000 !important;
+  border: 1px solid #dddaba !important;
+  margin-bottom: 0 !important;
+  padding-left: 70px !important; /* Space for flag/dial code */
+  width: 100% !important;
+}
+
+/* Keep your existing input styles for focus, hover, etc. */
+.iti__tel-input.input--field:focus,
+.iti__tel-input.input--field.is--white:focus,
+#phone.iti__tel-input:focus,
+#Phone.iti__tel-input:focus,
+input[name="phone"].iti__tel-input.input--field:focus,
+input[name="Phone"].iti__tel-input.input--field:focus {
+  border-color: #dddaba !important;
+  outline: none !important;
+}
+
+/* Error state */
+.iti__tel-input.input--field.error,
+#phone.iti__tel-input.error,
+#Phone.iti__tel-input.error,
+input[name="Phone"].iti__tel-input.error {
+  border-color: #e74c3c !important;
+}
+
+/* Flag dropdown button */
+.iti__flag-container {
+  background-color: transparent;
+}
+
+.iti__selected-dial-code {
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+  .iti__tel-input.input--field,
+  .iti__tel-input.input--field.is--white,
+  #phone.iti__tel-input,
+  #Phone.iti__tel-input,
+  input[name="phone"].iti__tel-input.input--field,
+  input[name="Phone"].iti__tel-input.input--field {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+}
+
+/* Webflow loading wrapper: keep full-width tel widget when field mounts late */
+[animation="loading"] .iti {
+  max-width: 100%;
+}
+
+/* Dropdown select styling for Nature of Request */
+#Nature-of-the-request {
+  font-size: 1.125rem; /* 18px - increases the selected value font size */
+}
+
+#Nature-of-the-request option {
+  font-size: 1.125rem; /* 18px - increases dropdown options font size */
+  padding: 0.5rem; /* Adds padding for better spacing */
+}
+
+/* Alternative: Style all dropdown selects with .is--dropdown class */
+.is--dropdown option {
+  font-size: 1.125rem; /* 18px */
+  padding: 0.5rem;
+}

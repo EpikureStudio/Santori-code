@@ -1,0 +1,30 @@
+.btn.is--profil.is--disabled {
+  color: var(--_colors---light);
+  background-color: #0003;
+}
+
+/* CMS KYC docs (profile.js): optional [data-santori-profile-doc-status] + [data-santori-profile-doc-link] */
+[data-santori-profile-doc-status] {
+  display: none;
+  font-size: 0.875rem;
+  margin-top: 0.35rem;
+}
+
+[data-santori-profile-doc-status][data-santori-doc-err="1"],
+.santori-profile-doc-status[data-santori-doc-err="1"] {
+  color: #b00020;
+}
+
+[data-santori-profile-doc-link] {
+  font-size: 0.875rem;
+  margin-top: 0.35rem;
+}
+
+.santori-profile-doc-current {
+  font-size: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.santori-profile-doc-current-link {
+  text-decoration: underline;
+}

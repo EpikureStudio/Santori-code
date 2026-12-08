@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Debugging Console</title>
+    <style>
+        body {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4ec9b0;
+            border-bottom: 2px solid #4ec9b0;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #569cd6;
+            margin-top: 30px;
+        }
+        .command {
+            background: #252526;
+            border-left: 3px solid #007acc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .command-title {
+            color: #ce9178;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .command-code {
+            background: #1e1e1e;
+            color: #4fc1ff;
+            padding: 8px 12px;
+            border-radius: 3px;
+            display: inline-block;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .command-code:hover {
+            background: #2d2d30;
+        }
+        .description {
+            color: #b5cea8;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .status-success {
+            color: #4ec9b0;
+        }
+        .status-error {
+            color: #f48771;
+        }
+        .status-warning {
+            color: #dcdcaa;
+        }
+        .info-box {
+            background: #252526;
+            border: 1px solid #007acc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-family: inherit;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+        #output {
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 2px solid #3e3e42;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Signup Form Debug Console</h1>
+    
+    <div class="info-box">
+        <strong class="status-warning">⚠️ IMPORTANT:</strong> Open this page alongside your signup page. 
+        Use these commands in the <strong>signup page console</strong>, not this page.
+    </div>
+
+    <h2>Quick Test Commands</h2>
+
+    <div class="command">
+        <div class="command-title">Check All Signup Logs</div>
+        <div class="command-code" onclick="copyToClipboard('window.checkSignupLogs()')">
+            window.checkSignupLogs()
+        </div>
+        <div class="description">Shows all logged events from signup monitoring</div>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Clear All Logs</div>
+        <div class="command-code" onclick="copyToClipboard('window.clearSignupLogs()')">
+            window.clearSignupLogs()
+        </div>
+        <div class="description">Clears localStorage and resets notification tracking</div>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Manual Signup Check</div>
+        <div class="command-code" onclick="copyToClipboard('window.checkSignupNow()')">
+            window.checkSignupNow()
+        </div>
+        <div class="description">Immediately checks if there's a new member (useful after signup)</div>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Test Notification System</div>
+        <div class="command-code" onclick="copyToClipboard('window.testSignupNotification()')">
+            window.testSignupNotification()
+        </div>
+        <div class="description">Sends a test notification with fake data</div>
+    </div>
+
+    <h2>Advanced Debugging</h2>
+
+    <div class="command">
+        <div class="command-title">Check Multi-Step Form Detection</div>
+        <div class="command-code" onclick="copyToClipboard(`document.querySelector('[ms-code-multi-step]') !== null`)">
+            document.querySelector('[ms-code-multi-step]') !== null
+        </div>
+        <div class="description">Returns true if multi-step form is detected</div>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Check Memberstack Status</div>
+        <div class="command-code" onclick="copyToClipboard('window.$memberstackDom?.getCurrentMember()')">
+            window.$memberstackDom?.getCurrentMember()
+        </div>
+        <div class="description">Shows current member data (Promise)</div>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Check Signup Forms</div>
+        <div class="command-code" onclick="copyToClipboard(`document.querySelectorAll('form[data-ms-form="signup"]')`)">
+            document.querySelectorAll('form[data-ms-form="signup"]')
+        </div>
+        <div class="description">Lists all signup forms on the page</div>
+    </div>
+
+    <h2>What to Look For</h2>
+
+    <div class="info-box">
+        <strong class="status-success">✅ Success Indicators:</strong>
+        <ul>
+            <li>"✅ Signup monitoring initialized"</li>
+            <li>"🎉 New member detected!"</li>
+            <li>"✅ Signup notification sent successfully"</li>
+            <li>"Memberstack ready"</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <strong class="status-error">❌ Error Indicators:</strong>
+        <ul>
+            <li>"❌ Error sending notification"</li>
+            <li>"Memberstack not available"</li>
+            <li>"No hidden notification form found"</li>
+            <li>"Form submission failed"</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <strong class="status-warning">⏳ Normal Operation:</strong>
+        <ul>
+            <li>"Periodic signup check X/10" - Automatic checking every 3 seconds</li>
+            <li>"Signup form submitted - allowing form to proceed normally" - Form intercepted correctly</li>
+            <li>"Checking for new member after form submission..." - Post-submit check</li>
+            <li>"🔄 Multi-step form detected" - Your multi-step form is recognized</li>
+        </ul>
+    </div>
+
+    <h2>Testing Workflow</h2>
+    
+    <div class="command">
+        <div class="command-title">Step 1: Clear Everything</div>
+        <ol>
+            <li>Clear browser cache and cookies</li>
+            <li>Run: <code style="color: #4fc1ff">window.clearSignupLogs()</code></li>
+            <li>Refresh the page</li>
+        </ol>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Step 2: Fill Out Form</div>
+        <ol>
+            <li>Complete all steps of the multi-step form</li>
+            <li>Include a valid password</li>
+            <li>Submit the final step</li>
+        </ol>
+    </div>
+
+    <div class="command">
+        <div class="command-title">Step 3: Check Results</div>
+        <ol>
+            <li>Wait 5 seconds after submission</li>
+            <li>Run: <code style="color: #4fc1ff">window.checkSignupLogs()</code></li>
+            <li>Look for "🎉 New member detected!"</li>
+            <li>If redirected, run the check again on the new page</li>
+        </ol>
+    </div>
+
+    <h2>Cookiebot Error Fix</h2>
+    
+    <div class="info-box">
+        <strong>Error:</strong> "The domain WWW.SANTORICLUB.COM is not authorized..."
+        <br><br>
+        <strong>Solution:</strong>
+        <ol>
+            <li>Go to <a href="https://manage.cookiebot.com/" target="_blank" style="color: #4fc1ff">Cookiebot Manager</a></li>
+            <li>Navigate to "Your Domains" or "Domain Groups"</li>
+            <li>Find group ID: <code style="color: #ce9178">37e9e46b-eda4-4fd5-9b2c-db6e8a3d0473</code></li>
+            <li>Add these domains:
+                <ul>
+                    <li><code style="color: #b5cea8">www.santoriclub.com</code> (lowercase)</li>
+                    <li><code style="color: #b5cea8">WWW.SANTORICLUB.COM</code> (uppercase)</li>
+                    <li><code style="color: #b5cea8">santoriclub.com</code> (without www)</li>
+                </ul>
+            </li>
+            <li>Save and wait 5-10 minutes</li>
+        </ol>
+    </div>
+
+    <h2>Interactive Test Panel</h2>
+    
+    <div style="background: #252526; padding: 20px; border-radius: 4px; margin: 20px 0;">
+        <p><strong>Quick Actions:</strong> (These will copy to clipboard)</p>
+        <button onclick="copyToClipboard('window.checkSignupLogs()')">📋 Check Logs</button>
+        <button onclick="copyToClipboard('window.clearSignupLogs()')">🗑️ Clear Logs</button>
+        <button onclick="copyToClipboard('window.checkSignupNow()')">🔍 Check Now</button>
+        <button onclick="copyToClipboard('window.testSignupNotification()')">🧪 Test Notification</button>
+        <button onclick="copyToClipboard(`document.querySelector('[ms-code-multi-step]') !== null`)">📝 Check Multi-Step</button>
+    </div>
+
+    <div id="clipboard-status" style="color: #4ec9b0; margin: 10px 0; min-height: 20px;"></div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const status = document.getElementById('clipboard-status');
+                status.textContent = `✅ Copied: ${text}`;
+                setTimeout(() => {
+                    status.textContent = '';
+                }, 3000);
+            }).catch(err => {
+                const status = document.getElementById('clipboard-status');
+                status.style.color = '#f48771';
+                status.textContent = `❌ Failed to copy: ${err}`;
+            });
+        }
+    </script>
+
+    <div class="info-box" style="margin-top: 40px; border-color: #4ec9b0;">
+        <strong class="status-success">📚 Documentation:</strong>
+        <p>For detailed information about the fixes, see: <code style="color: #ce9178">SIGNUP-MULTI-STEP-FIX.md</code></p>
+    </div>
+</body>
+</html>

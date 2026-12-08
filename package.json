@@ -1,0 +1,9 @@
+{
+  "name": "santori-code",
+  "version": "1.0.0",
+  "description": "Santori checkout and Netlify functions",
+  "private": true,
+  "dependencies": {
+    "stripe": "^14.10.0"
+  }
+}
