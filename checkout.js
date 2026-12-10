@@ -429,7 +429,7 @@ function submitReservationToCms(data) {
     // sessionStorage not available (e.g. private mode), rely on in-memory flag only
   }
 
-  var netlifyBase = "https://santori-code.netlify.app";
+  var netlifyBase = "https://santori-codes.netlify.app";
   var url = netlifyBase + "/.netlify/functions/create-reservation";
 
   fetch(url, {
@@ -938,7 +938,7 @@ function setupStripeRedirect() {
 
     // When checkout is on Webflow, the function runs on Netlify — use Netlify URL
     const netlifyFunctionUrl =
-      "https://santori-code.netlify.app/.netlify/functions/create-checkout";
+      "https://santori-codes.netlify.app/.netlify/functions/create-checkout";
     const isNetlify =
       window.location.hostname &&
       window.location.hostname.includes("netlify.app");

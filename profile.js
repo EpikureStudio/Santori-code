@@ -22,7 +22,7 @@
     document.documentElement.classList.add("santori-passkit-profile");
   }
 
-  const NETLIFY_BASE = "https://santori-code.netlify.app";
+  const NETLIFY_BASE = "https://santori-codes.netlify.app";
   const GET_RESERVATIONS_URL =
     NETLIFY_BASE + "/.netlify/functions/get-reservations";
   const GET_MEMBERSHIP_PASS_URL =
